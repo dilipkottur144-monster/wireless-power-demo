@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FluxLab | Wireless Power Transfer Demo</title>
+  <meta name="description" content="Interactive wireless-power transfer model with simulated coil alignment and distance controls." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FluxLab | Wireless Power Transfer Demo" />
+  <meta property="og:description" content="Adjust alignment and spacing to explore an illustrative wireless-power model." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root{--ink:#202832;--muted:#6d7983;--bg:#f3f5f6;--teal:#087f82;--line:#dce2e5}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:25px 20px}
+    header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:19px;font-weight:750}
+    .badge{background:#fff0e8;color:#9e5139;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:700}
+    h1{font-size:clamp(36px,6vw,60px);line-height:1.04;margin:42px 0 8px;letter-spacing:0}.muted{color:var(--muted)}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:22px}.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:18px}
+    .stage{height:280px;display:grid;place-items:center;background:#eaf5f3;position:relative}.coil,.rx{position:absolute;border-radius:50%}
+    .coil{left:16%;width:145px;height:145px;border:9px solid var(--teal);box-shadow:inset 0 0 0 17px #c9f0e5}.rx{right:18%;width:90px;height:90px;border:7px solid #df795e}
+    .beam{height:2px;width:30%;background:#65b5a8}.big{font-size:52px;color:var(--teal);font-weight:750;line-height:1}
+    .meter{height:10px;background:#e5eeee;margin:10px 0}.meter i{display:block;height:100%;background:var(--teal)}
+    label{display:flex;justify-content:space-between;margin:18px 0 6px;font-weight:650}input{width:100%;accent-color:var(--teal)}
+    .notice{margin-top:14px;padding:11px;background:#edf7f4;color:#176b61}
+    @media(max-width:680px){.layout{grid-template-columns:1fr}.stage{height:250px}.coil{width:120px;height:120px}.rx{width:76px;height:76px}}
+  </style>
+</head>
+<body><main>
+  <header><b class="brand">◉ FluxLab</b><span class="badge">Simulation · sample data</span></header>
+  <h1>Transfer rig</h1><p class="muted">Resonant coupling · transmitter to receiver</p>
+  <section class="layout"><article class="panel"><div class="row"><b>Coil alignment</b><span id="state" class="muted">STANDBY</span></div>
+    <div class="stage"><div id="coil" class="coil"></div><div class="beam"></div><div id="rx" class="rx"></div></div>
+    <p class="muted">Illustrative view · no hardware connected</p>Estimated output <b id="out">0.0 W</b>
+  </article><aside class="panel"><span class="muted">SIMULATED EFFICIENCY</span><p class="big"><span id="eff">84</span>%</p>
+    <div class="meter"><i id="fill"></i></div><label for="align">Alignment <span id="av">84%</span></label>
+    <input id="align" type="range" min="0" max="100" value="84"><label for="gap">Coil spacing <span id="gv">8 mm</span></label>
+    <input id="gap" type="range" min="2" max="30" value="8"><div id="notice" class="notice" aria-live="polite">Model values are simulated.</div>
+  </aside></section><p class="muted">Illustrative values only; not calibrated measurements.</p>
+</main><script>
+const align=document.querySelector('#align'),gap=document.querySelector('#gap');function update(){const a=Number(align.value),d=Number(gap.value),eff=Math.max(0,Math.round(a*(1-d/45)));document.querySelector('#eff').textContent=eff;document.querySelector('#fill').style.width=eff+'%';document.querySelector('#av').textContent=a+'%';document.querySelector('#gv').textContent=d+' mm';document.querySelector('#out').textContent=(12*eff/100).toFixed(1)+' W';document.querySelector('#state').textContent=eff>35?'TRANSFER':'LOW COUPLING';document.querySelector('#notice').textContent=eff>35?'Model active · no physical power transmitted.':'Weak coupling · adjust alignment and spacing.';document.querySelector('#rx').style.transform=`translateY(${(50-a)*.3}px)`}align.oninput=gap.oninput=update;update();
+</script></body></html>
